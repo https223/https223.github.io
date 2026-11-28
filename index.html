@@ -1,202 +1,210 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Online Task Hub</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tier-1 Global Fashion & Outfit Lookbook</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f5f4f0; color: #1b1b1b; padding: 12px; }
+    .wrap { max-width: 740px; margin: 0 auto; }
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+    .header { background: #fff; padding: 14px 16px; border-radius: 14px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .header h1 { font-size: 20px; margin-bottom: 4px; }
+    .header p { font-size: 13px; color: #666; }
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f3f6fb;
-            color: #222;
-        }
+    .filters { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 10px; scrollbar-width: none; }
+    .filters::-webkit-scrollbar { display: none; }
+    .f-btn { border: 1px solid #ddd; background: #fff; color: #222; padding: 7px 13px; border-radius: 20px; font-size: 12px; font-weight: bold; cursor: pointer; white-space: nowrap; }
+    .f-btn.active { background: #111; color: #fff; border-color: #111; }
 
-        header {
-            background: #142b50;
-            color: white;
-            padding: 22px 15px;
-            text-align: center;
-        }
+    .preview { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.07); margin-bottom: 16px; }
+    .preview img { width: 100%; height: 375px; object-fit: cover; object-position: top center; display: block; background: #e8e6e1; }
+    .preview-body { padding: 16px; }
+    .badge { display: inline-block; background: #ffe8f0; color: #b51753; font-size: 11px; font-weight: bold; padding: 4px 10px; border-radius: 20px; margin-bottom: 8px; }
+    .preview-body h2 { font-size: 20px; margin-bottom: 8px; }
+    .preview-body p { font-size: 14px; color: #555; line-height: 1.5; margin-bottom: 14px; }
+    .go-btn { display: block; text-align: center; background: #111; color: #fff; text-decoration: none; padding: 13px; border-radius: 10px; font-weight: bold; font-size: 15px; }
 
-        header h1 {
-            margin: 0;
-        }
-
-        main {
-            max-width: 950px;
-            margin: 25px auto;
-            padding: 15px;
-        }
-
-        .card {
-            background: white;
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px #00000012;
-        }
-
-        .top-bar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-
-        h2 {
-            margin: 0;
-            color: #142b50;
-        }
-
-        .user-badge {
-            background: #eef3fa;
-            color: #142b50;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 13px;
-            word-break: break-all;
-        }
-
-        .tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 18px;
-            flex-wrap: wrap;
-        }
-
-        .tab-btn {
-            border: 1px solid #142b50;
-            background: white;
-            color: #142b50;
-            padding: 10px 16px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        .tab-btn.active {
-            background: #142b50;
-            color: white;
-        }
-
-        .wall-frame {
-            display: none;
-            width: 100%;
-            height: 760px;
-            border: 0;
-            max-width: 100%;
-            border-radius: 12px;
-        }
-
-        .wall-frame.active {
-            display: block;
-        }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            color: #666;
-        }
-    </style>
+    .sec-title { font-size: 15px; font-weight: bold; margin-bottom: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+    .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05); cursor: pointer; }
+    .card img { width: 100%; height: 215px; object-fit: cover; object-position: top center; display: block; background: #e8e6e1; }
+    .card-info { padding: 10px; }
+    .card-meta { font-size: 10px; font-weight: bold; color: #b51753; margin-bottom: 4px; text-transform: uppercase; }
+    .card-title { font-size: 13px; font-weight: bold; margin-bottom: 8px; }
+    .select-btn { display: block; text-align: center; text-decoration: none; border: none; background: #111; color: #fff; padding: 8px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  </style>
 </head>
-
 <body>
+  <div class="wrap">
+    <div class="header">
+      <h1>Tier-1 Fashion &amp; Street Style Lookbook</h1>
+      <p>Curated full-length outfits from NYC, London, Paris, Milan, LA &amp; Sydney.</p>
+    </div>
 
-<header>
-    <h1>Online Task Hub</h1>
-    <p>Complete tasks and earn rewards</p>
-</header>
+    <div class="filters" id="filterBar">
+      <button class="f-btn active" data-country="ALL">All Tier-1 (60)</button>
+      <button class="f-btn" data-country="USA">USA</button>
+      <button class="f-btn" data-country="UK">UK</button>
+      <button class="f-btn" data-country="France">France</button>
+      <button class="f-btn" data-country="Italy">Italy</button>
+      <button class="f-btn" data-country="Canada">Canada</button>
+      <button class="f-btn" data-country="Australia">Australia</button>
+      <button class="f-btn" data-country="Germany">Germany</button>
+    </div>
 
-<main>
+    <div class="preview">
+      <img id="pImg" src="" alt="Selected Look" fetchpriority="high" decoding="async" />
+      <div class="preview-body">
+        <span class="badge" id="pTag">TIER-1 STYLE</span>
+        <h2 id="pTitle">Loading...</h2>
+        <p id="pDesc"></p>
+        <a class="go-btn" id="pLink" href="https://auctionr.org/4/fd9ab42b175ecaffe80b73b1e9fae823" target="_blank" rel="noopener noreferrer">Open Full Look &amp; Details</a>
+      </div>
+    </div>
 
-    <section class="card">
+    <div class="sec-title" id="gridHeading">All Tier-1 Looks (60 Styles)</div>
+    <div class="grid" id="cardsGrid"></div>
+  </div>
 
-        <div class="top-bar">
-            <h2>Available Tasks</h2>
-            <div class="user-badge">User ID: <span id="user-id-display">Loading...</span></div>
-        </div>
+  <script>
+    const adLink = "https://auctionr.org/4/fd9ab42b175ecaffe80b73b1e9fae823";
+    const imgs = [
+      "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcRHu2XLwiakuQ_yZtz6LZ6IMsuHmgKQ6xcdL40k6WcuDx9ODeRIl5fkHO82yYrIziroQgvYXxOAz6PTrAw",
+      "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcScsRT_ud0U5FZoYkySYcXNhcc0-yTPJFmz4kTQDvH2eouVkoVHo1DApNvrjLTziOb7_PBR6ReDIK32SuE",
+      "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcTS_sTwgGcliUAwZq76kEaB_4XQ9e_eCCbsWP269ND3xTOgPS1y41JplTFtc5L5VMR-L6k00U-ocQ7ab7I",
+      "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcSNYuAfaVRsUFI3u42WTEWwnhj2Fyfx8Lb6isK6ZhaxDkvobVmCRbAiSwbQRUug7xXTkZkpqwuybKqso8M"
+    ];
 
-        <div class="tabs">
-            <button class="tab-btn active" data-target="octoclix">OctoClix</button>
-            <button class="tab-btn" data-target="offerzono">OfferZono</button>
-        </div>
+    const tier1Data = [
+      { country: "USA", city: "New York", style: "NYC Downtown Trench & Mini Dress" },
+      { country: "UK", city: "London", style: "Mayfair Blazer & Tailored Skirt" },
+      { country: "France", city: "Paris", style: "Parisian Satin Slip & Heels" },
+      { country: "Italy", city: "Milan", style: "Milanese Corset Top & Trousers" },
+      { country: "Canada", city: "Toronto", style: "Yorkville Knit Co-ord Set" },
+      { country: "Australia", city: "Sydney", style: "Bondi Linen Resort Outfit" },
+      { country: "Germany", city: "Berlin", style: "Berlin Monochrome Street Fit" },
+      { country: "USA", city: "Los Angeles", style: "Beverly Hills Lavender Bodycon" },
+      { country: "UK", city: "London", style: "Soho Chic Leather Jacket & Dress" },
+      { country: "France", city: "Paris", style: "Le Marais Off-Shoulder Midi" },
+      { country: "Italy", city: "Rome", style: "Roman Evening Draped Dress" },
+      { country: "Canada", city: "Vancouver", style: "Pacific Pastel Cardigan & Jeans" },
+      { country: "Australia", city: "Melbourne", style: "Melbourne Layered Street Chic" },
+      { country: "Germany", city: "Munich", style: "Bavarian Smart Casual Ensemble" },
+      { country: "USA", city: "Miami", style: "South Beach Cut-Out Party Dress" },
+      { country: "UK", city: "Manchester", style: "Northern Street Cargo & Crop Fit" },
+      { country: "France", city: "Nice", style: "French Riviera White Sundress" },
+      { country: "Italy", city: "Milan", style: "Brera Sleek Black Night Out Look" },
+      { country: "Canada", city: "Montreal", style: "Montreal Chic Vest & Trouser Set" },
+      { country: "Australia", city: "Gold Coast", style: "Coastal Halter Neck Maxi Look" },
+      { country: "Germany", city: "Hamburg", style: "Minimalist Camel Coat & Boots" },
+      { country: "USA", city: "Chicago", style: "Gold Coast Ribbed Knit Midi" },
+      { country: "UK", city: "Edinburgh", style: "Heritage Plaid Skirt & Knit" },
+      { country: "France", city: "Paris", style: "Champs-Élysées Velvet Evening Look" },
+      { country: "Italy", city: "Florence", style: "Tuscan Wrap Dress & Heels" },
+      { country: "Canada", city: "Toronto", style: "Queen West Oversized Blazer Fit" },
+      { country: "Australia", city: "Sydney", style: "Harbour Sunset Satin Cami Look" },
+      { country: "Germany", city: "Frankfurt", style: "Modern Tailored Jumpsuit" },
+      { country: "USA", city: "New York", style: "SoHo Street Denim & Corset" },
+      { country: "UK", city: "London", style: "Chelsea Brunch Pleated Skirt Fit" },
+      { country: "France", city: "Lyon", style: "Effortless Silk Blouse & Denim" },
+      { country: "Italy", city: "Milan", style: "Runway Ruched Bodycon Style" },
+      { country: "Canada", city: "Calgary", style: "Cozy Neutral Knit Set" },
+      { country: "Australia", city: "Brisbane", style: "Sunny Co-ord Shorts & Top" },
+      { country: "Germany", city: "Düsseldorf", style: "Luxury Minimalist White Fit" },
+      { country: "USA", city: "Dallas", style: "Uptown Glam Evening Midi" },
+      { country: "UK", city: "Birmingham", style: "Urban Chic Crop Jacket Look" },
+      { country: "France", city: "Cannes", style: "Red Carpet Metallic Accent Dress" },
+      { country: "Italy", city: "Venice", style: "Romantic Lace Trim & Skirt" },
+      { country: "Canada", city: "Ottawa", style: "Polished Belted Shirt Dress" },
+      { country: "Australia", city: "Perth", style: "Breezy Tie-Front Summer Look" },
+      { country: "Germany", city: "Berlin", style: "Edgy Night Out Bodysuit Fit" },
+      { country: "USA", city: "Los Angeles", style: "West Hollywood Sporty Chic Set" },
+      { country: "UK", city: "London", style: "Notting Hill Floral Mini Dress" },
+      { country: "France", city: "Paris", style: "Saint-Germain Monochrome Beige" },
+      { country: "Italy", city: "Milan", style: "High-Fashion Asymmetrical Dress" },
+      { country: "Canada", city: "Vancouver", style: "Clean Street Hoodie & Skirt" },
+      { country: "Australia", city: "Sydney", style: "Satin Wrap Top & Wide Trousers" },
+      { country: "Germany", city: "Munich", style: "Refined Knit Tank & Midi" },
+      { country: "USA", city: "New York", style: "Fifth Avenue Sleek Evening Fit" },
+      { country: "UK", city: "London", style: "Kensington Pastel Co-ord" },
+      { country: "France", city: "Paris", style: "Chic Ruffle Hem Cocktail Look" },
+      { country: "Italy", city: "Naples", style: "Mediterranean Boho Maxi Look" },
+      { country: "Canada", city: "Toronto", style: "Downtown Wide Jeans & Crop Tee" },
+      { country: "Australia", city: "Melbourne", style: "Laneway Trench & Mini Fit" },
+      { country: "Germany", city: "Berlin", style: "Sleek Strapless Midi Dress" },
+      { country: "USA", city: "San Francisco", style: "Bay Area Layered Denim Look" },
+      { country: "UK", city: "Oxford", style: "Preppy Sweater & Mini Skirt" },
+      { country: "France", city: "Paris", style: "Evening Sequined Party Look" },
+      { country: "Italy", city: "Milan", style: "Signature Milan Runway Ensemble" }
+    ];
 
-        <iframe
-            id="octoclix"
-            class="wall-frame active"
-            title="OctoClix Offerwall"
-            src="about:blank"
-            width="100%"
-            height="760"
-            allow="identity-credentials-get; clipboard-write"
-            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-top-navigation-by-user-activation">
-        </iframe>
+    const looks = tier1Data.map((item, i) => ({
+      title: `Look ${String(i + 1).padStart(2, "0")} - ${item.style}`,
+      country: item.country,
+      tag: `${item.country} • ${item.city}`,
+      desc: `Inspired by ${item.city} (${item.country}) fashion trends. Tap below to open full outfit details and styling guide.`,
+      img: imgs[i % imgs.length],
+      link: adLink
+    }));
 
-        <iframe
-            id="offerzono"
-            class="wall-frame"
-            title="OfferZono Offerwall"
-            src="about:blank"
-            width="100%"
-            height="760"
-            allow="identity-credentials-get; clipboard-write"
-            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-top-navigation-by-user-activation">
-        </iframe>
+    const pLinkEl = document.getElementById("pLink");
+    const grid = document.getElementById("cardsGrid");
+    const gridHeading = document.getElementById("gridHeading");
 
-    </section>
-
-</main>
-
-<footer>
-    Online Task Hub
-</footer>
-
-<script>
-    const OCTOCLIX_SITE_KEY = "TTGnMr55FuvgfuXqFWy7c86A";
-    const OFFERZONO_KEY = "06c4d5027d1d3efe3d237b01dd7d1d1c";
-
-    let userID = localStorage.getItem("taskhub_user_id") || localStorage.getItem("octoclix_user_id");
-    if (!userID) {
-        userID = "guest_" + crypto.randomUUID();
+    function selectLook(lookObj) {
+      document.getElementById("pImg").src = lookObj.img;
+      document.getElementById("pImg").alt = lookObj.title;
+      document.getElementById("pTag").textContent = lookObj.tag;
+      document.getElementById("pTitle").textContent = lookObj.title;
+      document.getElementById("pDesc").textContent = lookObj.desc;
+      pLinkEl.href = lookObj.link || adLink;
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    localStorage.setItem("taskhub_user_id", userID);
-    document.getElementById("user-id-display").textContent = userID;
 
-    const octoclixURL =
-        "https://octoclix.com/ow/" +
-        encodeURIComponent(OCTOCLIX_SITE_KEY) +
-        "/" +
-        encodeURIComponent(userID);
+    function renderGrid(filterCountry) {
+      grid.innerHTML = "";
+      const filtered = filterCountry === "ALL"
+        ? looks
+        : looks.filter(l => l.country === filterCountry);
 
-    const offerzonoURL =
-        "https://offerzono.com/offerwall?key=" +
-        encodeURIComponent(OFFERZONO_KEY) +
-        "&userid=" +
-        encodeURIComponent(userID);
+      gridHeading.textContent = filterCountry === "ALL"
+        ? `All Tier-1 Looks (${filtered.length} Styles)`
+        : `${filterCountry} Fashion Looks (${filtered.length} Styles)`;
 
-    document.getElementById("octoclix").src = octoclixURL;
-    document.getElementById("offerzono").src = offerzonoURL;
+      filtered.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.onclick = () => selectLook(item);
+        const loadAttr = idx < 4 ? 'fetchpriority="high"' : 'loading="lazy"';
+        const itemHref = item.link || adLink;
+        card.innerHTML = `
+          <img src="${item.img}" alt="${item.title}" ${loadAttr} decoding="async" />
+          <div class="card-info">
+            <div class="card-meta">${item.tag}</div>
+            <div class="card-title">${item.title}</div>
+            <a class="select-btn" href="${itemHref}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">View Look</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
 
-    const tabButtons = document.querySelectorAll(".tab-btn");
-    const frames = document.querySelectorAll(".wall-frame");
+      if (filtered.length > 0) {
+        selectLook(filtered[0]);
+      }
+    }
 
-    tabButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-            const targetId = btn.getAttribute("data-target");
-            tabButtons.forEach((b) => b.classList.remove("active"));
-            frames.forEach((f) => f.classList.remove("active"));
-            btn.classList.add("active");
-            document.getElementById(targetId).classList.add("active");
-        });
+    document.getElementById("filterBar").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("f-btn")) return;
+      document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      renderGrid(e.target.dataset.country);
     });
-</script>
 
+    renderGrid("ALL");
+    window.scrollTo({ top: 0 });
+  </script>
 </body>
-</html>
+    </html>
+    
