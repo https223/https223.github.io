@@ -3,129 +3,209 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tier-1 Fashion & Outfit Lookbook (60 Unique Looks)</title>
+  <title>VogueVault — Tier-1 Fashion & Glam Lookbook</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-    body { background: #121212; color: #f5f5f5; padding: 12px; }
-    .wrap { max-width: 740px; margin: 0 auto; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background: #0d0d10; color: #f5f5f7; padding: 14px; }
+    .wrap { max-width: 780px; margin: 0 auto; }
 
-    .header { background: #1c1c1e; padding: 14px 16px; border-radius: 14px; margin-bottom: 12px; border: 1px solid #2c2c2e; }
-    .header h1 { font-size: 20px; margin-bottom: 4px; color: #fff; }
-    .header p { font-size: 13px; color: #aaa; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      background: linear-gradient(135deg, #17171c, #1f1621);
+      padding: 16px 18px; border-radius: 16px; margin-bottom: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand { font-size: 21px; font-weight: 800; letter-spacing: 0.4px; color: #fff; }
+    .brand span { color: #fb7185; }
+    .sub { font-size: 12.5px; color: #b5b5c0; margin-top: 3px; }
+    .pill {
+      background: rgba(251, 113, 133, 0.14); border: 1px solid rgba(251, 113, 133, 0.35);
+      color: #fda4af; font-size: 11.5px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+    }
 
-    .preview { background: #1c1c1e; border-radius: 14px; overflow: hidden; border: 1px solid #2c2c2e; margin-bottom: 16px; }
-    .preview img { width: 100%; height: 390px; object-fit: cover; object-position: top center; display: block; background: #262629; }
-    .preview-body { padding: 16px; }
-    .badge { display: inline-block; background: rgba(225, 29, 72, 0.18); color: #fb7185; font-size: 11px; font-weight: bold; padding: 4px 10px; border-radius: 20px; margin-bottom: 8px; }
-    .preview-body h2 { font-size: 20px; margin-bottom: 8px; color: #fff; }
-    .preview-body p { font-size: 14px; color: #bbb; line-height: 1.5; margin-bottom: 14px; }
-    .go-btn { display: block; text-align: center; background: linear-gradient(90deg, #e11d48, #be123c); color: #fff; text-decoration: none; padding: 13px; border-radius: 10px; font-weight: bold; font-size: 15px; }
+    .preview {
+      background: #15151a; border-radius: 18px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08); margin-bottom: 18px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+    }
+    .preview-img-wrap { position: relative; background: #22222a; }
+    .preview img {
+      width: 100%; height: 430px; object-fit: cover; object-position: top center; display: block;
+    }
+    .preview-tag-float {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(13, 13, 16, 0.78); backdrop-filter: blur(6px);
+      color: #fff; font-size: 11px; font-weight: 700; padding: 5px 11px;
+      border-radius: 999px; border: 1px solid rgba(255,255,255,0.14);
+    }
+    .preview-body { padding: 18px; }
+    .badge {
+      display: inline-block; background: rgba(225, 29, 72, 0.18); color: #fb7185;
+      font-size: 11px; font-weight: 700; padding: 4px 11px; border-radius: 999px; margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    .preview-body h2 { font-size: 21px; margin-bottom: 8px; color: #fff; line-height: 1.3; }
+    .preview-body p { font-size: 14px; color: #b8b8c4; line-height: 1.55; margin-bottom: 15px; }
+    .go-btn {
+      display: block; text-align: center;
+      background: linear-gradient(90deg, #e11d48, #be123c);
+      color: #fff; text-decoration: none; padding: 14px; border-radius: 12px;
+      font-weight: 700; font-size: 15px; letter-spacing: 0.3px;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.32);
+    }
+    .go-btn:hover { opacity: 0.95; }
 
-    .sec-title { font-size: 15px; font-weight: bold; margin-bottom: 10px; color: #fff; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
-    .card { background: #1c1c1e; border-radius: 12px; overflow: hidden; border: 1px solid #2c2c2e; cursor: pointer; }
-    .card img { width: 100%; height: 225px; object-fit: cover; object-position: top center; display: block; background: #262629; }
-    .card-info { padding: 10px; }
-    .card-meta { font-size: 10px; font-weight: bold; color: #fb7185; margin-bottom: 4px; text-transform: uppercase; }
-    .card-title { font-size: 13px; font-weight: bold; margin-bottom: 8px; color: #fff; }
-    .select-btn { display: block; text-align: center; text-decoration: none; border: none; background: #e11d48; color: #fff; padding: 8px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+    .sec-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 12px;
+    }
+    .sec-title { font-size: 16px; font-weight: 700; color: #fff; }
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+    .f-btn {
+      background: #18181e; color: #c4c4d0; border: 1px solid rgba(255,255,255,0.09);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .f-btn.active { background: #e11d48; color: #fff; border-color: #e11d48; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    }
+    .card {
+      background: #15151a; border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.07); cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: rgba(251, 113, 133, 0.45); }
+    .card img {
+      width: 100%; height: 245px; object-fit: cover; object-position: top center;
+      display: block; background: #22222a;
+    }
+    .card-info { padding: 11px; }
+    .card-meta {
+      font-size: 10px; font-weight: 700; color: #fb7185;
+      margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    .card-title {
+      font-size: 13px; font-weight: 700; margin-bottom: 9px; color: #fff;
+      line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .select-btn {
+      display: block; text-align: center; text-decoration: none;
+      background: linear-gradient(90deg, #e11d48, #be123c); color: #fff;
+      padding: 8px 10px; border-radius: 9px; font-size: 12px; font-weight: 700;
+    }
+
+    .footer {
+      text-align: center; color: #8c8c99; font-size: 12px;
+      margin-top: 22px; padding: 14px 8px;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="header">
-      <h1>Tier-1 Glam &amp; Street Fashion Lookbook</h1>
-      <p>60 individual outfit slots — tap any look to preview or open full details.</p>
+    <div class="topbar">
+      <div>
+        <div class="brand">VOGUE<span>VAULT</span></div>
+        <div class="sub">Curated High-Fashion &amp; Glam Outfit Collection</div>
+      </div>
+      <div class="pill">49 Featured Looks</div>
     </div>
 
     <div class="preview">
-      <img id="pImg" src="" alt="Selected Look" fetchpriority="high" decoding="async" />
+      <div class="preview-img-wrap">
+        <img id="pImg" src="" alt="Selected Look" fetchpriority="high" decoding="async" />
+        <div class="preview-tag-float" id="pFloat">TRENDING PICK</div>
+      </div>
       <div class="preview-body">
         <span class="badge" id="pTag">TIER-1 STYLE</span>
         <h2 id="pTitle">Loading...</h2>
         <p id="pDesc"></p>
-        <a class="go-btn" id="pLink" href="https://auctionr.org/4/fd9ab42b175ecaffe80b73b1e9fae823" target="_blank" rel="noopener noreferrer">Open Full Look &amp; Details</a>
+        <a class="go-btn" id="pLink" href="https://auctionr.org/4/fd9ab42b175ecaffe80b73b1e9fae823" target="_blank" rel="noopener noreferrer">Open Full Look &amp; Styling Details</a>
       </div>
     </div>
 
-    <div class="sec-title">All 60 Individual Looks</div>
+    <div class="sec-bar">
+      <div class="sec-title">Explore Collection</div>
+      <div class="filters">
+        <button class="f-btn active" data-cat="all">All (49)</button>
+        <button class="f-btn" data-cat="gown">Gowns &amp; Glam</button>
+        <button class="f-btn" data-cat="party">Night &amp; Party</button>
+        <button class="f-btn" data-cat="street">Street &amp; Chic</button>
+      </div>
+    </div>
+
     <div class="grid" id="cardsGrid"></div>
+
+    <div class="footer">VogueVault Lookbook • Tap any outfit to preview or view full details</div>
   </div>
 
   <script>
     const adLink = "https://auctionr.org/4/fd9ab42b175ecaffe80b73b1e9fae823";
 
-    // Har look ka apna alag slot hai — koi loop ya repeat nahi hai
+    // Sabse high-click aur eye-catching look pehle rakha gaya hai
     const looks = [
-      { title: "Look 01 - NYC Downtown Trench & Mini Dress", tag: "USA • NEW YORK", desc: "Full outfit look preview. Tap below to open full details.", img: "https://images.pexels.com/photos/29244128/pexels-photo-29244128.jpeg" },
-      { title: "Look 02 - Mayfair Blazer & Tailored Skirt", tag: "UK • LONDON", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 03 - Parisian Satin Slip & Heels", tag: "FRANCE • PARIS", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 04 - Milanese Corset Top & Trousers", tag: "ITALY • MILAN", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 05 - Yorkville Knit Co-ord Set", tag: "CANADA • TORONTO", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 06 - Bondi Linen Resort Outfit", tag: "AUSTRALIA • SYDNEY", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 07 - Berlin Monochrome Street Fit", tag: "GERMANY • BERLIN", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 08 - Beverly Hills Glam Bodycon", tag: "USA • LOS ANGELES", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 09 - Soho Chic Leather Jacket & Dress", tag: "UK • LONDON", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 10 - Le Marais Off-Shoulder Midi", tag: "FRANCE • PARIS", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 11 - Roman Evening Draped Dress", tag: "ITALY • ROME", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 12 - Pacific Pastel Cardigan & Jeans", tag: "CANADA • VANCOUVER", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 13 - Melbourne Layered Street Chic", tag: "AUSTRALIA • MELBOURNE", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 14 - Bavarian Smart Casual Ensemble", tag: "GERMANY • MUNICH", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 15 - South Beach Cut-Out Party Dress", tag: "USA • MIAMI", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 16 - Northern Street Cargo & Crop Fit", tag: "UK • MANCHESTER", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 17 - French Riviera White Sundress", tag: "FRANCE • NICE", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 18 - Brera Sleek Black Night Out Look", tag: "ITALY • MILAN", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 19 - Montreal Chic Vest & Trouser Set", tag: "CANADA • MONTREAL", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 20 - Coastal Halter Neck Maxi Look", tag: "AUSTRALIA • GOLD COAST", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 21 - Minimalist Camel Coat & Boots", tag: "GERMANY • HAMBURG", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 22 - Gold Coast Ribbed Knit Midi", tag: "USA • CHICAGO", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 23 - Heritage Plaid Skirt & Knit", tag: "UK • EDINBURGH", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 24 - Champs-Élysées Velvet Evening Look", tag: "FRANCE • PARIS", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 25 - Tuscan Wrap Dress & Heels", tag: "ITALY • FLORENCE", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 26 - Queen West Oversized Blazer Fit", tag: "CANADA • TORONTO", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 27 - Harbour Sunset Satin Cami Look", tag: "AUSTRALIA • SYDNEY", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 28 - Modern Tailored Jumpsuit", tag: "GERMANY • FRANKFURT", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 29 - SoHo Street Denim & Corset", tag: "USA • NEW YORK", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 30 - Chelsea Brunch Pleated Skirt Fit", tag: "UK • LONDON", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 31 - Effortless Silk Blouse & Denim", tag: "FRANCE • LYON", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 32 - Runway Ruched Bodycon Style", tag: "ITALY • MILAN", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 33 - Cozy Neutral Knit Set", tag: "CANADA • CALGARY", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 34 - Sunny Co-ord Shorts & Top", tag: "AUSTRALIA • BRISBANE", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 35 - Luxury Minimalist White Fit", tag: "GERMANY • DÜSSELDORF", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 36 - Uptown Glam Evening Midi", tag: "USA • DALLAS", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 37 - Urban Chic Crop Jacket Look", tag: "UK • BIRMINGHAM", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 38 - Red Carpet Metallic Accent Dress", tag: "FRANCE • CANNES", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 39 - Romantic Lace Trim & Skirt", tag: "ITALY • VENICE", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 40 - Polished Belted Shirt Dress", tag: "CANADA • OTTAWA", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 41 - Breezy Tie-Front Summer Look", tag: "AUSTRALIA • PERTH", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 42 - Edgy Night Out Bodysuit Fit", tag: "GERMANY • BERLIN", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 43 - West Hollywood Sporty Chic Set", tag: "USA • LOS ANGELES", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 44 - Notting Hill Floral Mini Dress", tag: "UK • LONDON", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 45 - Saint-Germain Monochrome Beige", tag: "FRANCE • PARIS", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 46 - High-Fashion Asymmetrical Dress", tag: "ITALY • MILAN", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 47 - Clean Street Hoodie & Skirt", tag: "CANADA • VANCOUVER", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 48 - Satin Wrap Top & Wide Trousers", tag: "AUSTRALIA • SYDNEY", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 49 - Refined Knit Tank & Midi", tag: "GERMANY • MUNICH", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 50 - Fifth Avenue Sleek Evening Fit", tag: "USA • NEW YORK", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 51 - Kensington Pastel Co-ord", tag: "UK • LONDON", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 52 - Chic Ruffle Hem Cocktail Look", tag: "FRANCE • PARIS", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 53 - Mediterranean Boho Maxi Look", tag: "ITALY • NAPLES", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 54 - Downtown Wide Jeans & Crop Tee", tag: "CANADA • TORONTO", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 55 - Laneway Trench & Mini Fit", tag: "AUSTRALIA • MELBOURNE", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 56 - Sleek Strapless Midi Dress", tag: "GERMANY • BERLIN", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 57 - Bay Area Layered Denim Look", tag: "USA • SAN FRANCISCO", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 58 - Preppy Sweater & Mini Skirt", tag: "UK • OXFORD", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 59 - Evening Sequined Party Look", tag: "FRANCE • PARIS", desc: "Full outfit look preview. Tap below to open full details.", img: "" },
-      { title: "Look 60 - Signature Milan Runway Ensemble", tag: "ITALY • MILAN", desc: "Full outfit look preview. Tap below to open full details.", img: "" }
+      { title: "Look 01 - Uptown Glamorous Evening Dress", tag: "USA • DALLAS", cat: "gown", desc: "High-impact evening styling with dramatic lighting. Tap below to open full details.", img: "https://images.pexels.com/photos/36655823/pexels-photo-36655823.jpeg" },
+      { title: "Look 02 - Modern Glamorous Silver Gown", tag: "GERMANY • FRANKFURT", cat: "gown", desc: "Luminous metallic gown styling made for standout evening looks.", img: "https://images.pexels.com/photos/29235352/pexels-photo-29235352.jpeg" },
+      { title: "Look 03 - Tuscan Shimmering Evening Gown", tag: "ITALY • FLORENCE", cat: "gown", desc: "Shimmering evening silhouette crafted for high-glamour occasions.", img: "https://images.pexels.com/photos/39873873/pexels-photo-39873873.jpeg" },
+      { title: "Look 04 - Queen West Black Sequin Lounge Look", tag: "CANADA • TORONTO", cat: "party", desc: "Sparkling black sequin evening look with bold lounge styling.", img: "https://images.pexels.com/photos/24194327/pexels-photo-24194327.jpeg" },
+      { title: "Look 05 - Venice Red High Heels Glam Look", tag: "ITALY • VENICE", cat: "party", desc: "Bold statement heels and evening flair built for high clicks.", img: "https://images.pexels.com/photos/30661152/pexels-photo-30661152.jpeg" },
+      { title: "Look 06 - Ottawa Red Dress & Heels Look", tag: "CANADA • OTTAWA", cat: "party", desc: "Vibrant crimson outfit paired with classic heels.", img: "https://images.pexels.com/photos/30661472/pexels-photo-30661472.jpeg" },
+      { title: "Look 07 - Notting Hill Emerald Green Dress", tag: "UK • LONDON", cat: "gown", desc: "Rich emerald tone with refined editorial elegance.", img: "https://images.pexels.com/photos/40096196/pexels-photo-40096196.jpeg" },
+      { title: "Look 08 - Saint-Germain Green Dress Portrait", tag: "FRANCE • PARIS", cat: "gown", desc: "Chic green dress look with effortless European poise.", img: "https://images.pexels.com/photos/40096209/pexels-photo-40096209.jpeg" },
+      { title: "Look 09 - Heritage Grand Staircase Pink Gown", tag: "UK • EDINBURGH", cat: "gown", desc: "Statement pink gown set against an architectural staircase.", img: "https://images.pexels.com/photos/29064124/pexels-photo-29064124.jpeg" },
+      { title: "Look 10 - Royal Purple Couture Gown", tag: "USA • CHICAGO", cat: "gown", desc: "Deep purple evening gown with rich luxury appeal.", img: "https://images.pexels.com/photos/32000717/pexels-photo-32000717.jpeg" },
+      { title: "Look 11 - Lavish Archway Evening Gown", tag: "GERMANY • HAMBURG", cat: "gown", desc: "Dramatic evening gown framed by classic stone architecture.", img: "https://images.pexels.com/photos/31646628/pexels-photo-31646628.jpeg" },
+      { title: "Look 12 - Urban Glam Black Dress Lighting", tag: "UK • BIRMINGHAM", cat: "party", desc: "Moody lighting and sleek black dress styling.", img: "https://images.pexels.com/photos/40268317/pexels-photo-40268317.jpeg" },
+      { title: "Look 13 - Cannes Disco Ball Party Portrait", tag: "FRANCE • CANNES", cat: "party", desc: "Eye-catching party look with playful disco-glam energy.", img: "https://images.pexels.com/photos/15704130/pexels-photo-15704130.jpeg" },
+      { title: "Look 14 - Perth Luxurious Vintage Evening Look", tag: "AUSTRALIA • PERTH", cat: "gown", desc: "Vintage-inspired evening glamour with rich atmosphere.", img: "https://images.pexels.com/photos/33266555/pexels-photo-33266555.jpeg" },
+      { title: "Look 15 - Berlin Indoor Glam Black Dress", tag: "GERMANY • BERLIN", cat: "party", desc: "Sleek indoor black dress look with modern polish.", img: "https://images.pexels.com/photos/37241908/pexels-photo-37241908.jpeg" },
+      { title: "Look 16 - West Hollywood Festive Glam Dress", tag: "USA • LOS ANGELES", cat: "party", desc: "Festive evening outfit with standout seasonal charm.", img: "https://images.pexels.com/photos/9157992/pexels-photo-9157992.jpeg" },
+      { title: "Look 17 - Milan Black Dress & Leather Gloves", tag: "ITALY • MILAN", cat: "party", desc: "High-contrast black dress paired with leather gloves.", img: "https://images.pexels.com/photos/10147902/pexels-photo-10147902.jpeg" },
+      { title: "Look 18 - Sydney Mirror Ball Party Look", tag: "AUSTRALIA • SYDNEY", cat: "party", desc: "Cropped top and skirt styling with bright party energy.", img: "https://images.pexels.com/photos/14483298/pexels-photo-14483298.jpeg" },
+      { title: "Look 19 - Munich Vibrant Disco Celebration", tag: "GERMANY • MUNICH", cat: "party", desc: "Bold, colorful celebration look designed to stand out.", img: "https://images.pexels.com/photos/34532350/pexels-photo-34532350.jpeg" },
+      { title: "Look 20 - SoHo Sequined Glam Look", tag: "USA • NEW YORK", cat: "party", desc: "Glamorous sequin styling made for night-out feeds.", img: "https://images.pexels.com/photos/30661349/pexels-photo-30661349.jpeg" },
+      { title: "Look 21 - Runway Red Satin Statement Dress", tag: "ITALY • MILAN", cat: "gown", desc: "Smooth red satin finish with bold editorial presence.", img: "https://images.pexels.com/photos/38154556/pexels-photo-38154556.jpeg" },
+      { title: "Look 22 - Lyon White Satin Evening Dress", tag: "FRANCE • LYON", cat: "gown", desc: "Clean white satin evening look with timeless grace.", img: "https://images.pexels.com/photos/37728735/pexels-photo-37728735.jpeg" },
+      { title: "Look 23 - Chelsea Classic Black Dress Pose", tag: "UK • LONDON", cat: "party", desc: "Classic black dress pose with refined composure.", img: "https://images.pexels.com/photos/7462010/pexels-photo-7462010.jpeg" },
+      { title: "Look 24 - Calgary Silk Slip Dress Style I", tag: "CANADA • CALGARY", cat: "party", desc: "Fluid silk slip silhouette for effortless evening wear.", img: "https://images.pexels.com/photos/20332955/pexels-photo-20332955.jpeg" },
+      { title: "Look 25 - Brisbane Silk Slip Dress Style II", tag: "AUSTRALIA • BRISBANE", cat: "party", desc: "Sleek silk slip styling with clean modern lines.", img: "https://images.pexels.com/photos/20332971/pexels-photo-20332971.jpeg" },
+      { title: "Look 26 - Luxury Chic Ledge Mini Dress", tag: "GERMANY • DÜSSELDORF", cat: "street", desc: "Short dress styling with a confident editorial pose.", img: "https://images.pexels.com/photos/16152543/pexels-photo-16152543.jpeg" },
+      { title: "Look 27 - Mayfair Blazer & Tailored Skirt", tag: "UK • LONDON", cat: "street", desc: "Sharp evening tailoring with high-fashion presence.", img: "https://images.pexels.com/photos/14801162/pexels-photo-14801162.jpeg" },
+      { title: "Look 28 - Parisian Satin Slip & Heels", tag: "FRANCE • PARIS", cat: "party", desc: "Runway-inspired look with polished stage appeal.", img: "https://images.pexels.com/photos/15369501/pexels-photo-15369501.jpeg" },
+      { title: "Look 29 - Milanese Corset Top & Trousers", tag: "ITALY • MILAN", cat: "street", desc: "Stylish black dress portrait with sleek finishing.", img: "https://images.pexels.com/photos/36546036/pexels-photo-36546036.jpeg" },
+      { title: "Look 30 - Yorkville Silver Outdoor Dress", tag: "CANADA • TORONTO", cat: "party", desc: "Outdoor silver dress look with vibrant evening charm.", img: "https://images.pexels.com/photos/34473084/pexels-photo-34473084.jpeg" },
+      { title: "Look 31 - Bondi Night Out Glam Look", tag: "AUSTRALIA • SYDNEY", cat: "party", desc: "Outdoor night-time styling with strong visual contrast.", img: "https://images.pexels.com/photos/37594586/pexels-photo-37594586.jpeg" },
+      { title: "Look 32 - Berlin Luxe Fur Jacket Style", tag: "GERMANY • BERLIN", cat: "street", desc: "Cozy textured jacket look with cold-weather flair.", img: "https://images.pexels.com/photos/7740130/pexels-photo-7740130.jpeg" },
+      { title: "Look 33 - Beverly Hills White Cropped Fur", tag: "USA • LOS ANGELES", cat: "street", desc: "White cropped coat styling with bold contrast.", img: "https://images.pexels.com/photos/7740175/pexels-photo-7740175.jpeg" },
+      { title: "Look 34 - Soho Bold Studio Style", tag: "UK • LONDON", cat: "party", desc: "Bold studio look tailored for high-engagement feeds.", img: "https://images.pexels.com/photos/15852342/pexels-photo-15852342.jpeg" },
+      { title: "Look 35 - Le Marais Summer Outdoor Look", tag: "FRANCE • PARIS", cat: "street", desc: "Warm outdoor summer look with natural elegance.", img: "https://images.pexels.com/photos/33301569/pexels-photo-33301569.jpeg" },
+      { title: "Look 36 - Roman Chic Outdoor Pose", tag: "ITALY • ROME", cat: "street", desc: "Polished outdoor pose with clean modern styling.", img: "https://images.pexels.com/photos/33301567/pexels-photo-33301567.jpeg" },
+      { title: "Look 37 - Pacific Evening Glam Dress", tag: "CANADA • VANCOUVER", cat: "gown", desc: "Evening dress pose with classic poise.", img: "https://images.pexels.com/photos/18529836/pexels-photo-18529836.jpeg" },
+      { title: "Look 38 - Melbourne City Mesh Street Look", tag: "AUSTRALIA • MELBOURNE", cat: "street", desc: "City street look featuring textured mesh styling.", img: "https://images.pexels.com/photos/26587264/pexels-photo-26587264.jpeg" },
+      { title: "Look 39 - Bavarian Sleek Leather Jacket", tag: "GERMANY • MUNICH", cat: "street", desc: "Edgy leather jacket look for everyday street appeal.", img: "https://images.pexels.com/photos/15518947/pexels-photo-15518947.jpeg" },
+      { title: "Look 40 - South Beach Radiant Gold Dress", tag: "USA • MIAMI", cat: "gown", desc: "Warm golden dress look with eye-catching shine.", img: "https://images.pexels.com/photos/3419652/pexels-photo-3419652.jpeg" },
+      { title: "Look 41 - Northern Futuristic Metallic Look", tag: "UK • MANCHESTER", cat: "party", desc: "Outdoor metallic look with futuristic style.", img: "https://images.pexels.com/photos/41225117/pexels-photo-41225117.jpeg" },
+      { title: "Look 42 - French Riviera Blue Balcony Dress", tag: "FRANCE • NICE", cat: "street", desc: "Blue balcony dress with breezy coastal charm.", img: "https://images.pexels.com/photos/39853573/pexels-photo-39853573.jpeg" },
+      { title: "Look 43 - Brera Glam Red Evening Dress", tag: "ITALY • MILAN", cat: "gown", desc: "Rich red dress with timeless evening appeal.", img: "https://images.pexels.com/photos/12199403/pexels-photo-12199403.jpeg" },
+      { title: "Look 44 - Montreal Glittering Gown Night Look", tag: "CANADA • MONTREAL", cat: "gown", desc: "Sparkling evening gown with dramatic night-time mood.", img: "https://images.pexels.com/photos/17397943/pexels-photo-17397943.jpeg" },
+      { title: "Look 45 - Coastal Trendy Street Style", tag: "AUSTRALIA • GOLD COAST", cat: "street", desc: "Trendy urban outfit with modern street energy.", img: "https://images.pexels.com/photos/38221551/pexels-photo-38221551.jpeg" },
+      { title: "Look 46 - Harbour Glass Door Black Dress", tag: "AUSTRALIA • SYDNEY", cat: "party", desc: "Sleek black dress framed beside glass doors.", img: "https://images.pexels.com/photos/38388457/pexels-photo-38388457.jpeg" },
+      { title: "Look 47 - Vancouver Storefront Window Look", tag: "CANADA • VANCOUVER", cat: "street", desc: "Boutique window styling with crisp urban appeal.", img: "https://images.pexels.com/photos/15761308/pexels-photo-15761308.jpeg" },
+      { title: "Look 48 - Champs-Élysées Editorial Dress", tag: "FRANCE • PARIS", cat: "gown", desc: "Editorial dress pose with refined studio framing.", img: "https://images.pexels.com/photos/15491377/pexels-photo-15491377.jpeg" },
+      { title: "Look 49 - NYC Downtown Outdoor Accessories Look", tag: "USA • NEW YORK", cat: "street", desc: "Outdoor sunglasses and accessories street look.", img: "https://images.pexels.com/photos/29244128/pexels-photo-29244128.jpeg" }
     ];
 
     const pImgEl = document.getElementById("pImg");
     const pLinkEl = document.getElementById("pLink");
+    const pFloatEl = document.getElementById("pFloat");
     const grid = document.getElementById("cardsGrid");
+    const filterBtns = document.querySelectorAll(".f-btn");
 
-    function selectLook(item) {
-      pImgEl.src = item.img || "";
+    function selectLook(item, indexLabel) {
+      pImgEl.src = item.img;
       pImgEl.alt = item.title;
+      pFloatEl.textContent = indexLabel || "FEATURED PICK";
       document.getElementById("pTag").textContent = item.tag;
       document.getElementById("pTitle").textContent = item.title;
       document.getElementById("pDesc").textContent = item.desc;
@@ -133,23 +213,38 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    looks.forEach((item, idx) => {
-      const card = document.createElement("div");
-      card.className = "card";
-      card.onclick = () => selectLook(item);
-      const loadAttr = idx < 4 ? 'fetchpriority="high"' : 'loading="lazy"';
-      card.innerHTML = `
-        <img src="${item.img || ""}" alt="${item.title}" ${loadAttr} decoding="async" />
-        <div class="card-info">
-          <div class="card-meta">${item.tag}</div>
-          <div class="card-title">${item.title}</div>
-          <a class="select-btn" href="${adLink}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">View Look</a>
-        </div>
-      `;
-      grid.appendChild(card);
+    function renderGrid(category) {
+      grid.innerHTML = "";
+      const filtered = category === "all" ? looks : looks.filter(l => l.cat === category);
+
+      filtered.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        const rankLabel = idx === 0 ? "TOP PICK" : item.tag;
+        card.onclick = () => selectLook(item, rankLabel);
+        const loadAttr = idx < 6 ? 'fetchpriority="high"' : 'loading="lazy"';
+        card.innerHTML = `
+          <img src="${item.img}" alt="${item.title}" ${loadAttr} decoding="async" />
+          <div class="card-info">
+            <div class="card-meta">${item.tag}</div>
+            <div class="card-title">${item.title}</div>
+            <a class="select-btn" href="${adLink}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">View Full Look</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderGrid(btn.dataset.cat);
+      });
     });
 
-    selectLook(looks[0]);
+    renderGrid("all");
+    selectLook(looks[0], "TOP CLICK PICK");
     window.scrollTo({ top: 0 });
   </script>
 </body>
